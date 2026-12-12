@@ -55,22 +55,25 @@
   .section-head{text-align:center;max-width:640px;margin:0 auto 52px}
   .chip{background:var(--sand);border-radius:999px;padding:4px 12px;font-size:13px;color:#5c5670;display:inline-block}
 
-  /* ---------- Catalog (products.xlsx) ---------- */
-  .collection-title{text-align:center;font-size:26px;color:var(--lav-dark);margin-bottom:28px}
-  .thumb{height:130px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-  .thumb-mn{background:linear-gradient(135deg,#efeaf7,#e0d6f0)}
-  .thumb-gc{background:linear-gradient(135deg,#f2eff9,#e4dcf2)}
-  .thumb-nb{background:linear-gradient(135deg,#f4f0fa,#e8def4)}
-  .thumb-dk{background:linear-gradient(135deg,#f7f0f6,#ece0ee)}
-  .thumb-rm{background:linear-gradient(135deg,#f9eff4,#eddff0)}
-  .thumb-dg{background:linear-gradient(135deg,#f6f2e9,#efe4d8)}
-  .thumb-ct{background:linear-gradient(135deg,#fbf3e7,#f3e4cf)}
-  .product-card{background:#fff;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 4px 16px rgba(46,42,56,.06);transition:.25s}
-  .product-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(46,42,56,.1)}
-  .product-card h3{font-size:17px;margin-bottom:0;flex-grow:1}
-  .collection + .collection{margin-top:56px}
-
-  /* ---------- Brewing ---------- */
+    /* ---------- Catalog (products.xlsx) ---------- */
+  .filters{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+  .filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{border:1px solid #d9cfee;background:#fff;color:#5c5670;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit}
+  .pill:hover{border-color:var(--lav);color:var(--lav)}
+  .pill.active{background:var(--lav);border-color:var(--lav);color:#fff}
+  .filters input[type="search"]{flex:1;min-width:230px;border:1px solid #d9cfee;border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit}
+  .filters input[type="search"]:focus{outline:2px solid var(--gold);border-color:var(--lav)}
+  .result-count{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .product-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(46,42,56,.06);display:flex;flex-direction:column;transition:.2s}
+  .product-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(46,42,56,.13)}
+  .card-media{aspect-ratio:4/3;background:var(--sand);display:flex;align-items:center;justify-content:center}
+  .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .card-media .thumb{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+  .card-media svg{width:84px;height:84px}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+  .product-card .name{font-weight:600;color:var(--ink);margin:0;font-size:15px;line-height:1.3}
+  .no-results{text-align:center;color:var(--muted);font-size:15px;padding:30px 10px}
+/* ---------- Brewing ---------- */
   .brew{background:linear-gradient(180deg,#f3eef9,#faf7fc)}
   .step{background:#fff;border-radius:var(--radius);padding:24px;text-align:center;box-shadow:0 4px 16px rgba(46,42,56,.06)}
   .step .num{width:44px;height:44px;border-radius:50%;background:var(--lav);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;margin:0 auto 12px}
@@ -179,73 +182,97 @@
       <h2>Сборы и коллекции «Травы Крыма»</h2>
     </div>
 
-    <!-- Многокомпонная -->
-    <div class="collection">
-      <h3 class="collection-title">Многокомпонная</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С розмарином и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С шалфеем и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С железницей и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С цветом акации и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С лавандой и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С чабрецом и розой</h3></div>
-        <div class="product-card"><div class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="84"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></div><span class="chip">Многокомпонная</span><h3>С душицей и розой</h3></div>
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="pill active" data-filter="all">Все чаи</button>
+        <button type="button" class="pill" data-filter="mn">Многокомпонентная</button>
+        <button type="button" class="pill" data-filter="gc">Города Крыма</button>
+        <button type="button" class="pill" data-filter="nb">Набор</button>
+        <button type="button" class="pill" data-filter="dk">Душистый Крым</button>
+        <button type="button" class="pill" data-filter="rm">Романтическая</button>
+        <button type="button" class="pill" data-filter="dg">Дегустационная</button>
+        <button type="button" class="pill" data-filter="ct">Цитрусовая</button>
+      </div>
+      <input type="search" id="product-search" placeholder="Найти сбор…" aria-label="Поиск по названию">
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+
+    <div class="uk-child-width-1-2 uk-child-width-1-3@m uk-child-width-1-4@l uk-grid-margin uk-grid" id="catalog-grid" uk-grid>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><img src="assets/products/rosemary-rose.png" alt="Фото: С розмарином и розой" loading="lazy"></div>
+        <div class="card-body"><h3 class="name">С розмарином и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><img src="assets/products/sage-rose.png" alt="Фото: С шалфеем и розой" loading="lazy"></div>
+        <div class="card-body"><h3 class="name">С шалфеем и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><img src="assets/products/alchemilla-rose.png" alt="Фото: С железницей и розой" loading="lazy"></div>
+        <div class="card-body"><h3 class="name">С железницей и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><img src="assets/products/acacia-rose.png" alt="Фото: С цветом акации и розой" loading="lazy"></div>
+        <div class="card-body"><h3 class="name">С цветом акации и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><img src="assets/products/lavender-rose.png" alt="Фото: С лавандой и розой" loading="lazy"></div>
+        <div class="card-body"><h3 class="name">С лавандой и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><span class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="36"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></span></div>
+        <div class="card-body"><h3 class="name">С чабрецом и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="mn">
+        <div class="card-media"><span class="thumb thumb-mn"><svg viewBox="0 0 96 96" width="36"><path d="M22 54h52v10c0 13-12 21-26 21s-26-8-26-21V54Z" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M34 48c-7-9-4-21 5-27 2 8 8 13 6 25" fill="#7b5ea8"/><path d="M50 48c-3-12 3-22 13-27 1 9 6 15 3 27" fill="#d4af6a"/><path d="M42 50c-7-7-7-19 0-26 7 7 7 19 0 26" fill="#8b6cbf"/></svg></span></div>
+        <div class="card-body"><h3 class="name">С душицей и розой</h3><span class="chip">Многокомпонентная</span></div>
+      </div>
+      <div class="product-card" data-collection="gc">
+        <div class="card-media"><span class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="36"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Сугдея</h3><span class="chip">Города Крыма</span></div>
+      </div>
+      <div class="product-card" data-collection="gc">
+        <div class="card-media"><span class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="36"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Эталита</h3><span class="chip">Города Крыма</span></div>
+      </div>
+      <div class="product-card" data-collection="gc">
+        <div class="card-media"><span class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="36"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Алустон</h3><span class="chip">Города Крыма</span></div>
+      </div>
+      <div class="product-card" data-collection="gc">
+        <div class="card-media"><span class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="36"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Херсонес</h3><span class="chip">Города Крыма</span></div>
+      </div>
+      <div class="product-card" data-collection="gc">
+        <div class="card-media"><span class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="36"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Пантикопей</h3><span class="chip">Города Крыма</span></div>
+      </div>
+      <div class="product-card" data-collection="nb">
+        <div class="card-media"><span class="thumb thumb-nb"><svg viewBox="0 0 96 96" width="36"><circle cx="44" cy="56" r="21" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M36 35h16" stroke="#6d4fa3" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="30" r="3.5" fill="#7b5ea8"/><path d="M24 50c-9 2-12 9-9 16" fill="none" stroke="#6d4fa3" stroke-width="3" stroke-linecap="round"/><path d="M65 50c9-3 15 2 14 9-1 6-6 9-12 8" fill="none" stroke="#6d4fa3" stroke-width="3"/></svg></span></div>
+        <div class="card-body"><h3 class="name">Собери свой чай</h3><span class="chip">Набор</span></div>
+      </div>
+      <div class="product-card" data-collection="dk">
+        <div class="card-media"><span class="thumb thumb-dk"><svg viewBox="0 0 96 96" width="36"><path d="M40 74V42" stroke="#6d4fa3" stroke-width="3"/><path d="M52 74V38" stroke="#6d4fa3" stroke-width="3"/><path d="M46 74V40" stroke="#6d4fa3" stroke-width="3"/><g fill="#8b6cbf"><circle cx="40" cy="32" r="5"/><circle cx="52" cy="28" r="5"/><circle cx="46" cy="24" r="5"/></g><rect x="34" y="56" width="28" height="9" rx="4.5" fill="#d4af6a"/></svg></span></div>
+        <div class="card-body"><h3 class="name">Сила Крыма</h3><span class="chip">Душистый Крым</span></div>
+      </div>
+      <div class="product-card" data-collection="dk">
+        <div class="card-media"><span class="thumb thumb-dk"><svg viewBox="0 0 96 96" width="36"><path d="M40 74V42" stroke="#6d4fa3" stroke-width="3"/><path d="M52 74V38" stroke="#6d4fa3" stroke-width="3"/><path d="M46 74V40" stroke="#6d4fa3" stroke-width="3"/><g fill="#8b6cbf"><circle cx="40" cy="32" r="5"/><circle cx="52" cy="28" r="5"/><circle cx="46" cy="24" r="5"/></g><rect x="34" y="56" width="28" height="9" rx="4.5" fill="#d4af6a"/></svg></span></div>
+        <div class="card-body"><h3 class="name">Крым ароматный</h3><span class="chip">Душистый Крым</span></div>
+      </div>
+      <div class="product-card" data-collection="rm">
+        <div class="card-media"><span class="thumb thumb-rm"><svg viewBox="0 0 96 96" width="36"><circle cx="48" cy="38" r="15" fill="#a85f8f"/><path d="M48 29c-7 3-10 9-8 15" stroke="#faf7fc" stroke-width="2.5" fill="none"/><path d="M48 53v26" stroke="#6d4fa3" stroke-width="3"/><path d="M48 68c-9-1-15-7-15-15 9 0 15 6 15 15Z" fill="#7b5ea8"/></svg></span></div>
+        <div class="card-body"><h3 class="name">Тысяча и одна ночь</h3><span class="chip">Романтическая</span></div>
+      </div>
+      <div class="product-card" data-collection="dg">
+        <div class="card-media"><span class="thumb thumb-dg"><svg viewBox="0 0 96 96" width="36"><g stroke="#6d4fa3" stroke-width="3" fill="#fff"><path d="M16 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/><path d="M40 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/><path d="M64 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Розовый</h3><span class="chip">Дегустационная</span></div>
+      </div>
+      <div class="product-card" data-collection="ct">
+        <div class="card-media"><span class="thumb thumb-ct"><svg viewBox="0 0 96 96" width="36"><circle cx="48" cy="48" r="26" fill="#eda13f"/><circle cx="48" cy="48" r="20" fill="#f6c274"/><g stroke="#fff" stroke-width="2.5"><path d="M48 28v40"/><path d="M31 39l34 18"/><path d="M31 57l34-18"/></g></svg></span></div>
+        <div class="card-body"><h3 class="name">Амазонки Крыма</h3><span class="chip">Цитрусовая</span></div>
       </div>
     </div>
-
-    <!-- Города Крыма -->
-    <div class="collection">
-      <h3 class="collection-title">Города Крыма</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="84"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></div><span class="chip">Города Крыма</span><h3>Сугдея</h3></div>
-        <div class="product-card"><div class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="84"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></div><span class="chip">Города Крыма</span><h3>Эталита</h3></div>
-        <div class="product-card"><div class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="84"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></div><span class="chip">Города Крыма</span><h3>Алустон</h3></div>
-        <div class="product-card"><div class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="84"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></div><span class="chip">Города Крыма</span><h3>Херсонес</h3></div>
-        <div class="product-card"><div class="thumb thumb-gc"><svg viewBox="0 0 96 96" width="84"><path d="M26 76V42a22 22 0 0 1 44 0v34" fill="none" stroke="#6d4fa3" stroke-width="4"/><path d="M20 76h56" stroke="#6d4fa3" stroke-width="4" stroke-linecap="round"/><path d="M48 72V40" stroke="#7b5ea8" stroke-width="3"/><g fill="#8b6cbf"><circle cx="48" cy="30" r="4"/><circle cx="41" cy="38" r="4"/><circle cx="55" cy="38" r="4"/><circle cx="48" cy="46" r="4"/></g></svg></div><span class="chip">Города Крыма</span><h3>Пантикопей</h3></div>
-      </div>
-    </div>
-
-    <!-- Набор -->
-    <div class="collection">
-      <h3 class="collection-title">Набор</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-nb"><svg viewBox="0 0 96 96" width="84"><circle cx="44" cy="56" r="21" fill="#fff" stroke="#6d4fa3" stroke-width="3"/><path d="M36 35h16" stroke="#6d4fa3" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="30" r="3.5" fill="#7b5ea8"/><path d="M24 50c-9 2-12 9-9 16" fill="none" stroke="#6d4fa3" stroke-width="3" stroke-linecap="round"/><path d="M65 50c9-3 15 2 14 9-1 6-6 9-12 8" fill="none" stroke="#6d4fa3" stroke-width="3"/></svg></div><span class="chip">Набор</span><h3>Собери свой чай</h3></div>
-      </div>
-    </div>
-
-    <!-- Душистый Крым -->
-    <div class="collection">
-      <h3 class="collection-title">Душистый Крым</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-dk"><svg viewBox="0 0 96 96" width="84"><path d="M40 74V42" stroke="#6d4fa3" stroke-width="3"/><path d="M52 74V38" stroke="#6d4fa3" stroke-width="3"/><path d="M46 74V40" stroke="#6d4fa3" stroke-width="3"/><g fill="#8b6cbf"><circle cx="40" cy="32" r="5"/><circle cx="52" cy="28" r="5"/><circle cx="46" cy="24" r="5"/></g><rect x="34" y="56" width="28" height="9" rx="4.5" fill="#d4af6a"/></svg></div><span class="chip">Душистый Крым</span><h3>Сила Крыма</h3></div>
-        <div class="product-card"><div class="thumb thumb-dk"><svg viewBox="0 0 96 96" width="84"><path d="M40 74V42" stroke="#6d4fa3" stroke-width="3"/><path d="M52 74V38" stroke="#6d4fa3" stroke-width="3"/><path d="M46 74V40" stroke="#6d4fa3" stroke-width="3"/><g fill="#8b6cbf"><circle cx="40" cy="32" r="5"/><circle cx="52" cy="28" r="5"/><circle cx="46" cy="24" r="5"/></g><rect x="34" y="56" width="28" height="9" rx="4.5" fill="#d4af6a"/></svg></div><span class="chip">Душистый Крым</span><h3>Крым ароматный</h3></div>
-      </div>
-    </div>
-
-    <!-- Романтическая -->
-    <div class="collection">
-      <h3 class="collection-title">Романтическая</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-rm"><svg viewBox="0 0 96 96" width="84"><circle cx="48" cy="38" r="15" fill="#a85f8f"/><path d="M48 29c-7 3-10 9-8 15" stroke="#faf7fc" stroke-width="2.5" fill="none"/><path d="M48 53v26" stroke="#6d4fa3" stroke-width="3"/><path d="M48 68c-9-1-15-7-15-15 9 0 15 6 15 15Z" fill="#7b5ea8"/></svg></div><span class="chip">Романтическая</span><h3>Тысяча и одна ночь</h3></div>
-      </div>
-    </div>
-
-    <!-- Дегустационная -->
-    <div class="collection">
-      <h3 class="collection-title">Дегустационная</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-dg"><svg viewBox="0 0 96 96" width="84"><g stroke="#6d4fa3" stroke-width="3" fill="#fff"><path d="M16 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/><path d="M40 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/><path d="M64 50h16v12c0 7-3 12-8 12s-8-5-8-12V50Z"/></g></svg></div><span class="chip">Дегустационная</span><h3>Розовый</h3></div>
-      </div>
-    </div>
-
-    <!-- Цитрусовая -->
-    <div class="collection">
-      <h3 class="collection-title">Цитрусовая</h3>
-      <div class="uk-child-width-1-4@m" uk-grid>
-        <div class="product-card"><div class="thumb thumb-ct"><svg viewBox="0 0 96 96" width="84"><circle cx="48" cy="48" r="26" fill="#eda13f"/><circle cx="48" cy="48" r="20" fill="#f6c274"/><g stroke="#fff" stroke-width="2.5"><path d="M48 28v40"/><path d="M31 39l34 18"/><path d="M31 57l34-18"/></g></svg></div><span class="chip">Цитрусовая</span><h3>Амазонки Крыма</h3></div>
-      </div>
-    </div>
-
+    <p class="no-results" id="no-results" hidden>Ничего не найдено. Сбросьте фильтр или очистите поиск.</p>
   </div>
 </section>
 
@@ -310,5 +337,39 @@
 
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.5/dist/js/uikit.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/uikit@3.21.5/dist/js/uikit-icons.min.js"></script>
+<script>
+(function(){
+  var grid=document.getElementById('catalog-grid');
+  var rows=Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
+  var pills=document.querySelectorAll('#filter-pills .pill');
+  var search=document.getElementById('product-search');
+  var countEl=document.getElementById('result-count');
+  var noResults=document.getElementById('no-results');
+  var collection='all';
+  function plural(n){var a=n%10,b=n%100;if(a===1&&b!==1)return' сбор';if(a>=2&&a<=4&&(b<10||b>=20))return' сбора';return' сборов';}
+  function apply(){
+    var q=search.value.trim().toLowerCase();
+    var visible=0;
+    rows.forEach(function(r){
+      var okCol=collection==='all'||r.getAttribute('data-collection')===collection;
+      var okQ=!q||r.textContent.toLowerCase().indexOf(q)!==-1;
+      var show=okCol&&okQ;
+      r.hidden=!show;
+      if(show)visible++;
+    });
+    countEl.textContent=(collection==='all'&&!q)?rows.length+plural(rows.length)+' в каталоге':'Найдено '+visible+' '+plural(visible)+' из '+rows.length;
+    noResults.hidden=visible>0;
+  }
+  pills.forEach(function(p){
+    p.addEventListener('click',function(){
+      collection=p.getAttribute('data-filter');
+      pills.forEach(function(x){x.classList.toggle('active',x===p);});
+      apply();
+    });
+  });
+  search.addEventListener('input',apply);
+  apply();
+})();
+</script>
 </body>
 </html>

@@ -508,7 +508,7 @@
   var pager=document.getElementById('gallery-pager');
   if(!grid||!pager)return;
   var cells=Array.prototype.slice.call(grid.children);
-  var PER=9, pages=Math.ceil(cells.length/PER), cur=0;
+  var PER=12, pages=Math.ceil(cells.length/PER), cur=0;
   function mkBtn(label){var b=document.createElement('button');b.type='button';b.className='pg-btn';b.textContent=label;return b;}
   var prev=mkBtn('\u2039'), next=mkBtn('\u203a');
   pager.appendChild(prev);

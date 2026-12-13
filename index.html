@@ -87,6 +87,11 @@
   .gallery-item{display:block;border-radius:var(--radius);overflow:hidden;background:var(--sand);box-shadow:0 4px 16px rgba(46,42,56,.06);transition:.2s}
   .gallery-item img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
   .gallery-item:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(46,42,56,.13)}
+  .gallery-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:34px;flex-wrap:wrap}
+  .pg-btn{border:1px solid #d9cfee;background:#fff;color:#5c5670;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;transition:.2s;font-family:inherit;line-height:1}
+  .pg-btn:hover{border-color:var(--lav);color:var(--lav)}
+  .pg-btn.active{background:var(--lav);border-color:var(--lav);color:#fff}
+  .pg-btn[disabled]{opacity:.45;cursor:default}
 
 /* ---------- Brewing ---------- */
   .brew{background:linear-gradient(180deg,#f3eef9,#faf7fc)}
@@ -308,7 +313,7 @@
       <span class="eyebrow">Галерея</span>
       <h2>Собрано руками, снято без фильтров</h2>
     </div>
-    <div class="gallery-grid uk-child-width-1-2 uk-child-width-1-3@m uk-child-width-1-4@l" uk-grid uk-lightbox="counter: true">
+    <div id="gallery-grid" class="gallery-grid uk-child-width-1-2 uk-child-width-1-3@m uk-child-width-1-4@l" uk-grid uk-lightbox="counter: true">
       <div><a class="gallery-item" href="assets/gallery/IMG_6717.jpg"><img src="assets/gallery/IMG_6717.jpg" alt="Фото 1 — Травы Крыма" loading="lazy"></a></div>
       <div><a class="gallery-item" href="assets/gallery/IMG_6718.jpg"><img src="assets/gallery/IMG_6718.jpg" alt="Фото 2 — Травы Крыма" loading="lazy"></a></div>
       <div><a class="gallery-item" href="assets/gallery/IMG_6719.jpg"><img src="assets/gallery/IMG_6719.jpg" alt="Фото 3 — Травы Крыма" loading="lazy"></a></div>
@@ -387,6 +392,7 @@
       <div><a class="gallery-item" href="assets/gallery/IMG_6799.jpg"><img src="assets/gallery/IMG_6799.jpg" alt="Фото 76 — Травы Крыма" loading="lazy"></a></div>
       <div><a class="gallery-item" href="assets/gallery/IMG_6800.jpg"><img src="assets/gallery/IMG_6800.jpg" alt="Фото 77 — Травы Крыма" loading="lazy"></a></div>
     </div>
+    <div class="gallery-pager" id="gallery-pager" aria-label="Страницы галереи"></div>
   </div>
 </section>
 
@@ -493,6 +499,33 @@
   t.addEventListener('click',function(){setOpen(m.hidden);});
   Array.prototype.forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){setOpen(false);});});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)setOpen(false);});
+})();
+</script>
+<script>
+/* Галерея: пагинация по 9 фото */
+(function(){
+  var grid=document.getElementById('gallery-grid');
+  var pager=document.getElementById('gallery-pager');
+  if(!grid||!pager)return;
+  var cells=Array.prototype.slice.call(grid.children);
+  var PER=9, pages=Math.ceil(cells.length/PER), cur=0;
+  function mkBtn(label){var b=document.createElement('button');b.type='button';b.className='pg-btn';b.textContent=label;return b;}
+  var prev=mkBtn('\u2039'), next=mkBtn('\u203a');
+  pager.appendChild(prev);
+  var nums=[];
+  for(var p=0;p<pages;p++){var b=mkBtn(String(p+1));nums.push(b);pager.appendChild(b);}
+  pager.appendChild(next);
+  function show(p){
+    cur=Math.max(0,Math.min(pages-1,p));
+    cells.forEach(function(c,i){c.hidden=(i<cur*PER||i>=(cur+1)*PER);});
+    nums.forEach(function(b,i){b.classList.toggle('active',i===cur);});
+    prev.disabled=cur===0;next.disabled=cur===pages-1;
+  }
+  function go(p){show(p);grid.scrollIntoView({behavior:'smooth',block:'start'});}
+  prev.addEventListener('click',function(){go(cur-1);});
+  next.addEventListener('click',function(){go(cur+1);});
+  nums.forEach(function(b,i){b.addEventListener('click',function(){go(i);});});
+  show(0);
 })();
 </script>
 </body>

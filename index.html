@@ -58,6 +58,21 @@
   .strip{background:var(--lav-dark);color:#f3eff9;padding:28px 0}
   .strip b{display:block;font-size:15px;margin-bottom:4px;color:var(--gold)}
 
+  /* ---------- About ---------- */
+  .about{background:var(--cream)}
+  .about p.story{color:#4d485c;font-size:16px}
+  .about p.story strong{color:var(--lav-dark)}
+  .about-facts{display:flex;gap:32px;margin-top:0;flex-wrap:wrap}
+
+  /* ---------- Contacts ---------- */
+  .contacts{background:linear-gradient(180deg,#f3eef9,#faf7fc)}
+  .contact-card{background:#fff;border-radius:var(--radius);padding:26px;text-align:center;box-shadow:0 4px 16px rgba(46,42,56,.06);display:flex;flex-direction:column;gap:10px;align-items:center}
+  .contact-card h4{font-size:16px;color:var(--lav-dark);margin:0}
+  .contact-card p{color:var(--muted);font-size:14px;margin:0}
+  .contact-card a.mail{color:var(--lav);font-weight:700;font-size:15px;text-decoration:none;word-break:break-all}
+  .contact-card a.mail:hover{color:var(--lav-dark)}
+  .contact-icon{width:44px;height:44px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:20px}
+
   /* ---------- Products ---------- */
   .products{background:var(--cream)}
   .section-head{text-align:center;max-width:640px;margin:0 auto 52px}
@@ -131,10 +146,12 @@
       <img src="assets/logo_lavanda.png" alt="Травы Крыма — травяные чаи из Крыма">
     </a>
     <nav class="main-nav uk-hidden uk-visible@m">
+      <a href="#about">О нас</a>
       <a href="#products">Чаи</a>
       <a href="#gallery">Галерея</a>
       <a href="#brew">Как заваривать</a>
       <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
       <a href="#order">Заказать</a>
     </nav>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Меню">
@@ -142,10 +159,12 @@
     </button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#about">О нас</a>
     <a href="#products">Чаи</a>
     <a href="#gallery">Галерея</a>
     <a href="#brew">Как заваривать</a>
     <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
     <a href="#order">Заказать</a>
   </nav>
 </header>
@@ -187,6 +206,30 @@
             <path d="M340 240c20-28 12-60-8-80-6 20-22 42-14 72" fill="#8b6cbf"/>
           </g>
         </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about uk-section" id="about">
+  <div class="uk-container">
+    <div class="section-head">
+      <span class="eyebrow">О нас</span>
+      <h2>Крымские травы — наша история</h2>
+    </div>
+    <div class="uk-grid uk-grid-height" uk-grid>
+      <div class="uk-width-1-2@m">
+        <p class="story"><strong>«Травы Крыма»</strong> начинались с небольшой команды на южном берегу: мы собираем травы в конце весны и летом, сушим их медленно — без ускорителей, — и фасуем небольшими партиями. Каждый сбор — это честный травяной mix: крупный лист, цвет, кора и ягоды, ничего не крошится и не сыплется.</p>
+        <p class="story">Коллекции названы в честь городов и легенд Крыма — Сугдея, Херсонес, Каффа, Пантикопей. А многокомпонентные сборы собирают с розой, шалфеем, лавандой, чабрецом и душицей. Все чаи — без пакетиков и фильтров: просто заварите и наслаждайтесь.</p>
+      </div>
+      <div class="uk-width-1-2@m uk-flex-middle">
+        <div class="about-facts hero-stats">
+          <div class="stat"><b>19</b><br><span>сборов в каталоге</span></div>
+          <div class="stat"><b>6+</b><br><span>коллекций и наборов</span></div>
+          <div class="stat"><b>ЮБК</b><br><span>южный берег Крыма</span></div>
+          <div class="stat"><b>Ручная сушка</b><br><span>медленно, без ускорителей</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -369,6 +412,36 @@
       <div class="review"><div class="stars">★★★★★</div><p class="quote">«Заказала “Душу” на ночь — теперь это мой вечерний ритуал. Аромат стоит на всю комнату.»</p><div class="who"><span class="avatar">АК</span>Анна К., Ялта</div></div>
       <div class="review"><div class="stars">★★★★★</div><p class="quote">«Первый чай, который без фильтра. Честный, ботанический, вкусный.»</p><div class="who"><span class="avatar">ДМ</span>Дмитрий М., Севастополь</div></div>
       <div class="review"><div class="stars">★★★★★</div><p class="quote">«Мужу подарила “Красу” на день рождения. Теперь пьёт сам и заказывает ещё.»</p><div class="who"><span class="avatar">ЕВ</span>Елена В., Москва</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="contacts uk-section" id="contacts">
+  <div class="uk-container">
+    <div class="section-head">
+      <span class="eyebrow">Контакты</span>
+      <h2>Свяжитесь с нами</h2>
+    </div>
+    <div class="uk-child-width-1-3@m" uk-grid style="margin-top:44px">
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Написать</h4>
+        <p>Заказы, каталог сборов и оптовые вопросы — отвечаем в течение дня</p>
+        <a class="mail" href="mailto:hello@travykryma.ru">hello@travykryma.ru</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌿</div>
+        <h4>Подобрать сбор</h4>
+        <p>Расскажите, для какого чая ищете — бодрость, отдых или красота — и мы поможем выбрать</p>
+        <a class="mail" href="#products">Открыть каталог</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📦</div>
+        <h4>Заказать пробную партию</h4>
+        <p>Не знаете, с чего начать? Начните с одного сбора — остальное привезём следующим заказом</p>
+        <a class="mail" href="#order">Оставить e-mail</a>
+      </div>
     </div>
   </div>
 </section>

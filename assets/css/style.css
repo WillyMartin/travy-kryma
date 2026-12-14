@@ -126,3 +126,5 @@
   .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
   footer nav a{color:#d6d1e2;text-decoration:none;margin-left:18px;font-size:14px}
   footer nav a:hover{color:var(--gold)}
+  .to-top{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#3a2f5c;color:#d6d1e2;text-decoration:none;transition:.2s}
+  .to-top:hover{background:var(--gold);color:#2c2340}

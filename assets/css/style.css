@@ -44,6 +44,15 @@
   .stat span{color:var(--muted);font-size:14px}
   .hero-art svg{width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(58,47,92,.18))}
 
+  /* ---------- Ornament bands & dividers ---------- */
+  .orn-band{height:36px;background-repeat:repeat-x;background-position:center center}
+  .orn-band.orn-dark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36'%3E%3Cg stroke='%23b9a3d8' stroke-width='1.5'%3E%3Cpath d='M24 4v28'/%3E%3C/g%3E%3Cg fill='%23cbb9e6'%3E%3Cpath d='M24 6l3.5 4.5L24 15l-3.5-4.5z'/%3E%3Cpath d='M24 14l3.5 4.5L24 23l-3.5-4.5z'/%3E%3Cpath d='M24 22l3.5 4.5L24 31l-3.5-4.5z'/%3E%3C/g%3E%3Cg fill='%23d4af6a'%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3Ccircle cx='36' cy='18' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+  .orn-band.orn-light{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='36'%3E%3Cg stroke='%23a68fc9' stroke-width='1.5'%3E%3Cpath d='M24 4v28'/%3E%3C/g%3E%3Cg fill='%237b5ea8'%3E%3Cpath d='M24 6l3.5 4.5L24 15l-3.5-4.5z'/%3E%3Cpath d='M24 14l3.5 4.5L24 23l-3.5-4.5z'/%3E%3Cpath d='M24 22l3.5 4.5L24 31l-3.5-4.5z'/%3E%3C/g%3E%3Cg fill='%23d4af6a'%3E%3Ccircle cx='12' cy='18' r='2'/%3E%3Ccircle cx='36' cy='18' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:20px}
+  .orn-line{height:2px;width:min(180px,26vw);border-radius:2px}
+  .orn-line.left{background:linear-gradient(90deg,transparent,#cbb9e6)}
+  .orn-line.right{background:linear-gradient(90deg,#cbb9e6,transparent)}
+
   /* ---------- Features strip ---------- */
   .strip{background:var(--lav-dark);color:#f3eff9;padding:44px 0}
   .strip-card{background:#fff;border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;box-shadow:0 6px 18px rgba(30,24,50,.25);transition:.2s}
@@ -118,8 +127,8 @@
 
 
   /* ---------- Footer ---------- */
-  footer.site{background:#2c2340;color:#b9b2c8;padding:40px 0}
-  .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+  footer.site{background:#2c2340;color:#b9b2c8;padding:0}
+  .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;padding-top:44px;padding-bottom:44px}
   footer nav a{color:#d6d1e2;text-decoration:none;margin-left:18px;font-size:14px}
   footer nav a:hover{color:var(--gold)}
   .to-top{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#3a2f5c;color:#d6d1e2;text-decoration:none;transition:.2s}

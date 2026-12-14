@@ -21,7 +21,7 @@
   nav.main-nav a:hover{color:var(--lav)}
   .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:12px}
   .nav-toggle span{display:block;width:24px;height:3px;border-radius:2px;background:var(--lav-dark)}
-  @media (max-width:599px){.nav-toggle{display:flex}}
+  @media (max-width:959px){.nav-toggle{display:flex}}
   .mobile-menu{position:absolute;top:100%;left:0;right:0;z-index:45;background:var(--lav-dark);padding:14px 24px 18px;display:flex;flex-direction:column;box-shadow:0 16px 30px rgba(46,42,56,.25)}
   .mobile-menu[hidden]{display:none}
   .mobile-menu a{color:#e9e2f4;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09)}

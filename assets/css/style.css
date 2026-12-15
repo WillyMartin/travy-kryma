@@ -21,7 +21,6 @@
   nav.main-nav a:hover{color:var(--lav)}
   .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:12px}
   .nav-toggle span{display:block;width:24px;height:3px;border-radius:2px;background:var(--lav-dark)}
-  @media (max-width:959px){.nav-toggle{display:flex}}
   .mobile-menu{position:absolute;top:100%;left:0;right:0;z-index:45;background:var(--lav-dark);padding:14px 24px 18px;display:flex;flex-direction:column;box-shadow:0 16px 30px rgba(46,42,56,.25)}
   .mobile-menu[hidden]{display:none}
   .mobile-menu a{color:#e9e2f4;text-decoration:none;font-weight:600;font-size:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09)}
@@ -133,3 +132,43 @@
   footer nav a:hover{color:var(--gold)}
   .to-top{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:#3a2f5c;color:#d6d1e2;text-decoration:none;transition:.2s}
   .to-top:hover{background:var(--gold);color:#2c2340}
+
+  /* ---------- Responsive layout ---------- */
+  /* База: hero сложен в столбик на всех экранах ниже десктопа */
+  .hero-text,.hero-art{width:100%}
+
+  /* Десктоп */
+  @media (min-width:992px){
+    .nav-toggle{display:none}
+    .hero-text{width:60%}
+    .hero-art{width:40%}
+    #features-grid > *{width:25%}
+    #catalog-grid > *{width:25%}
+    #gallery-grid > *{width:25%}
+    #reviews-grid > *,#contacts-grid > *{width:33.3333%}
+  }
+
+  /* Планшет */
+  @media (max-width:991px){
+    .main-nav{display:none}
+    .nav-toggle{display:flex}
+    #catalog-grid > *{width:33.3333%}
+    #gallery-grid > *{width:33.3333%}
+    #reviews-grid > *,#contacts-grid > *{width:33.3333%}
+  }
+
+  /* Мобильные */
+  @media (max-width:767px){
+    .site-header-inner{height:60px}
+    .logo img{height:32px}
+    #features-grid > *{width:100%}
+    #catalog-grid > *{width:50%}
+    #gallery-grid > *{width:50%}
+    #brew-grid > *{width:100%}
+    #reviews-grid > *,#contacts-grid > *{width:100%}
+    .hero-stats{gap:20px}
+    .section-head{margin-bottom:36px}
+    .wave svg{height:40px}
+    .footer-inner{justify-content:center;text-align:center}
+    footer nav a{margin-left:0;margin:0 8px}
+  }
